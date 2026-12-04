@@ -121,9 +121,7 @@ h2 { font-size: 34px; margin: 8px 0 10px; color: var(--purple); }
   justify-content: flex-start; text-align: left; font-family: 'Comic Neue', 'Comic Sans MS', cursive;
   font-size: 18px; font-weight: 700; letter-spacing: 0; padding: 10px 14px; background: #fff;
 }
-.opt:nth-child(3n+1) { background: #fff3b0; }
-.opt:nth-child(3n+2) { background: #c8f7ef; }
-.opt:nth-child(3n) { background: #ffd1e1; }
+.opt:hover { background: #fff3b0; }
 .opt b {
   flex: none; display: grid; place-items: center; min-width: 38px; height: 38px; padding: 0 6px;
   font-family: 'Bangers', Impact, sans-serif; font-weight: normal; font-size: 24px;

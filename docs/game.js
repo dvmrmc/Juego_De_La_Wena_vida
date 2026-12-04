@@ -166,8 +166,11 @@
     const card = el('main', { class: 'card pop' }, nodes);
     app.appendChild(card);
     window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
-    const f = card.querySelector(focusSel || 'button');
-    if (f) f.focus({ preventScroll: true });
+    // Solo se enfoca un botón en pantallas sin elección (para no destacar ninguna opción)
+    if (focusSel) {
+      const f = card.querySelector(focusSel);
+      if (f) f.focus({ preventScroll: true });
+    }
   }
 
   function counter() {
