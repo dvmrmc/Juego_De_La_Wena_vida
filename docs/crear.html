@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crear enlace · El Camino De La Wena Vida</title>
+  <meta name="robots" content="noindex">
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <main class="card">
+      <h2>Crear un enlace personalizado</h2>
+      <p>Rellena los datos y comparte el enlace que sale abajo. El nombre aparece en la bienvenida y el enlace del premio solo se muestra cuando se termina el juego con éxito.</p>
+      <form class="form" id="f">
+        <label for="n">Nombre de la persona</label>
+        <input id="n" maxlength="80" placeholder="Ej.: Pablo" required>
+        <label for="m">Mensaje de bienvenida (opcional)</label>
+        <textarea id="m" maxlength="500" placeholder="Ej.: Si llegas al final, tienes un regalito esperándote."></textarea>
+        <label for="u">Enlace del premio</label>
+        <input id="u" type="url" placeholder="https://..." required>
+        <button class="btn btn-go" type="submit">GENERAR ENLACE</button>
+      </form>
+      <div id="res" hidden>
+        <p class="out" id="out"></p>
+        <div class="row">
+          <button class="btn btn-small" id="copy" type="button">Copiar</button>
+          <a class="btn btn-small" id="open" target="_blank" rel="noopener">Probar</a>
+        </div>
+      </div>
+      <p class="hint">El premio va codificado dentro del enlace (no se ve a simple vista, pero no es un cifrado: no pongas nada secreto de verdad).</p>
+    </main>
+  </div>
+  <script src="link.js"></script>
+  <script>
+    const f = document.getElementById('f');
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      const u = WenaLink.safeUrl(document.getElementById('u').value.trim());
+      if (!u) { alert('El enlace del premio tiene que empezar por http:// o https://'); return; }
+      const d = WenaLink.encode({
+        n: document.getElementById('n').value.trim(),
+        m: document.getElementById('m').value.trim(),
+        u
+      });
+      const link = new URL('index.html?d=' + d, location.href).href;
+      document.getElementById('out').textContent = link;
+      document.getElementById('open').href = link;
+      document.getElementById('res').hidden = false;
+    });
+    document.getElementById('copy').addEventListener('click', async e => {
+      await navigator.clipboard.writeText(document.getElementById('out').textContent);
+      e.target.textContent = '¡Copiado!';
+    });
+  </script>
+</body>
+</html>
